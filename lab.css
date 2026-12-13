@@ -11,8 +11,8 @@ main a[href]:focus-visible{outline:2px solid #1670ac}
 #bar{background:var(--header-background,#fff);transition:background-color .25s ease,box-shadow .25s ease;isolation:isolate}
 #bar.is-scrolled{--header-background:#e3eeff;box-shadow:0 1px 4px #0002}
 #bar>a{min-width:0;flex-shrink:1;gap:16px;font-size:24px;font-weight:600;line-height:1.15}
-#bar>a img{display:block!important;width:126px!important;height:45px!important;max-width:none!important;object-fit:cover;object-position:left center;margin:0;flex-shrink:0;opacity:1!important;visibility:visible!important}
+#bar>a img{display:block!important;width:139px!important;height:45px!important;max-width:none!important;object-fit:cover;object-position:left center;margin:0;flex-shrink:0;opacity:1!important;visibility:visible!important}
 #bar div{background:var(--header-background,#fff);transition:background-color .25s ease}
 @media(max-width:1120px){#bar>a{font-size:22px;gap:12px}}
-@media(max-width:640px){#bar>a{font-size:clamp(14px,4.2vw,20px);gap:10px}#bar>a img{width:127px!important;height:45.5px!important}#bar{padding:0 12px;gap:8px}#bar button{flex-shrink:0;padding:4px}}
+@media(max-width:640px){#bar>a{font-size:clamp(14px,4.2vw,20px);gap:10px}#bar>a img{width:141px!important;height:45.5px!important}#bar{padding:0 12px;gap:8px}#bar button{flex-shrink:0;padding:4px}}
 @media(prefers-reduced-motion:reduce){#bar,#bar div{transition:none}}
