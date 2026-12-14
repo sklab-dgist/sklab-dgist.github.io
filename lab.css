@@ -63,3 +63,22 @@ html:has(#lab-notices[open]){overflow:hidden!important}
  #lab-notices p{margin-bottom:5px}
  #lab-notices p:last-of-type{margin-bottom:12px}
 }
+
+@media(max-width:1120px){
+ #bar button{display:grid;place-items:center;width:44px;height:44px;padding:0;color:inherit;flex:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ #bar button span{display:grid;gap:5px;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+ #bar button i{display:block;width:23px;height:2px;background:currentColor;border-radius:2px;transition:transform .28s ease,opacity .16s}
+ #bar button[aria-expanded=true] span{transform:rotate(180deg)}
+ #bar button[aria-expanded=true] i:first-child{transform:translateY(7px) rotate(45deg)}
+ #bar button[aria-expanded=true] i:nth-child(2){transform:scaleX(0);opacity:0}
+ #bar button[aria-expanded=true] i:last-child{transform:translateY(-7px) rotate(-45deg)}
+ #bar #lab-nav{display:flex;flex-direction:column;align-items:stretch;gap:0;width:min(270px,88vw);box-sizing:border-box;padding:8px 12px 14px;max-height:calc(100dvh - 124px);overflow:auto;box-shadow:0 12px 22px #102b481f;border-radius:0 0 0 14px;visibility:hidden;pointer-events:none;
+  clip-path:inset(0 -28px 100% -28px);
+  transition:clip-path .36s cubic-bezier(.42,0,.6,1),visibility 0s .36s}
+ #bar #lab-nav.show{visibility:visible;pointer-events:auto;
+  clip-path:inset(0 -28px -32px -28px);
+  transition:clip-path .44s cubic-bezier(.32,0,.42,1)}
+ #bar #lab-nav a{padding:0 16px;min-height:48px;border-radius:8px}
+ #bar #lab-nav a.active{background:#145b9b14;color:#164d80}
+}
+@media(prefers-reduced-motion:reduce){#bar button span,#bar button i,#bar #lab-nav,#bar #lab-nav.show{transition:none}}

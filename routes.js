@@ -13,7 +13,7 @@ function render(){
  if(theme.getAttribute('href')!==page.theme)theme.href=page.theme;
  document.querySelector('main').outerHTML=page.body;
  requestAnimationFrame(updateHeader);
- document.querySelector('#bar div').classList.remove('show');
+ setNavigation(false);
  document.querySelectorAll('#bar div a').forEach(a=>a.classList.toggle('active',a.pathname===path));
  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
@@ -92,3 +92,26 @@ addEventListener('pageshow',e=>{
  if(e.persisted&&!internalExit) labNotices();
  internalExit=false;
 });
+
+const menuToggle=document.querySelector('#bar button');
+const menuLinks=document.querySelector('#lab-nav');
+const compactHeader=matchMedia('(max-width:1120px)');
+function setNavigation(open){
+ menuToggle.setAttribute('aria-expanded',String(open));
+ menuToggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+ menuLinks.classList.toggle('show',open);
+}
+menuToggle.addEventListener('click',()=>setNavigation(!menuLinks.classList.contains('show')));
+document.addEventListener('click',e=>{
+ if(!menuToggle.contains(e.target)&&menuLinks.classList.contains('show'))setNavigation(false);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&menuLinks.classList.contains('show')){
+  setNavigation(false);
+  menuToggle.focus();
+ }
+});
+document.querySelector('#bar').addEventListener('focusout',e=>{
+ if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setNavigation(false);
+});
+compactHeader.addEventListener('change',()=>setNavigation(false));
