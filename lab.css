@@ -16,3 +16,14 @@ main a[href]:focus-visible{outline:2px solid #1670ac}
 @media(max-width:1120px){#bar>a{font-size:22px;gap:12px}}
 @media(max-width:640px){#bar>a{font-size:clamp(14px,4.2vw,20px);gap:10px}#bar>a img{width:141px!important;height:45.5px!important}#bar{padding:0 12px;gap:8px}#bar button{flex-shrink:0;padding:4px}}
 @media(prefers-reduced-motion:reduce){#bar,#bar div{transition:none}}
+
+/* Research features */
+.sk-area{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;width:90%;max-width:1080px;margin:auto;padding:48px 0;border-bottom:1px solid #dae3eb;scroll-margin-top:88px}
+.sk-area h2{font:600 clamp(23px,2.3vw,32px)/1.2 Arial,sans-serif;color:#183857;margin:8px 0 18px}
+.sk-area p{font:400 17px/1.65 Arial,sans-serif;color:#344755;margin:0 0 16px}
+.sk-area a,.sk-area small{font:600 15px/1.5 Arial,sans-serif;color:#12678a}
+.sk-area img,.sk-area video{display:block;width:100%;max-height:360px;object-fit:contain}
+.sk-area figcaption{font:14px/1.5 Arial,sans-serif;color:#566877;margin-top:10px}
+.sk-area figure{margin:0}
+.sk-area.reverse>figure{order:-1}
+@media(max-width:740px){.sk-area{grid-template-columns:100%;gap:20px;padding:32px 0}.sk-area.reverse>figure{order:0}}
