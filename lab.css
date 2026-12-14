@@ -27,3 +27,13 @@ main a[href]:focus-visible{outline:2px solid #1670ac}
 .sk-area figure{margin:0}
 .sk-area.reverse>figure{order:-1}
 @media(max-width:740px){.sk-area{grid-template-columns:100%;gap:20px;padding:32px 0}.sk-area.reverse>figure{order:0}}
+#synthesis{display:block}
+#synthesis p{max-width:940px}
+#synthesis figure{max-width:820px;margin:28px auto 0}
+#synthesis img{max-height:none;cursor:zoom-in}
+.puwcIf:has([style*="8DE4B2"]),.puwcIf:has([style*="8DE4B2"]) span{text-shadow:0 1px 3px #031433,0 0 7px #031433,0 0 12px #031433}
+#cof-highlight.reverse>figure{order:-1}
+
+/* Keep responsive type across client-side navigation. */
+@media only screen and (max-width: 479px){.jgG6ef{font-size: 17.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.jgG6ef{font-size: 17.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.jgG6ef{font-size: 18.0pt;}}@media only screen and (min-width: 1280px){.jgG6ef{font-size: 18.0pt;}}
+@media only screen and (max-width: 479px){.puwcIf{font-size: 20.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.puwcIf{font-size: 22.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.puwcIf{font-size: 24.0pt;}}@media only screen and (min-width: 1280px){.puwcIf{font-size: 24.0pt;}}
