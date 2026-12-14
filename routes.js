@@ -49,9 +49,9 @@ function labNotices(){
  box.innerHTML=`<div class="notice-list">
  <article><button aria-label="연구실 모집 안내 닫기">×</button><small>DGIST · SK LAB</small>
  <h2>연구실 모집 안내</h2>
- <p><strong>2028년 봄학기</strong> 대학원생 모집</p>
- <p><strong>2027년 여름</strong> 학부 인턴 모집 · 4주</p>
  <p><strong>학부연구생</strong> 상시 모집</p>
+ <p><strong>2027년 여름</strong> 학부 인턴 모집 · 4주</p>
+ <p><strong>2028년 봄학기</strong> 대학원생 모집</p>
  <a href="/open-positions.html">모집 요강 및 지원 방법 →</a></article>
  <article><button aria-label="막스플랑크 인턴 안내 닫기">×</button><small>MAX PLANCK · GERMANY</small>
  <h2>막스플랑크 글로벌 인턴십</h2>
