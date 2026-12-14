@@ -4,6 +4,7 @@ function key(path){
  return path.endsWith('.html')?path:path+'.html';
 }
 function render(){
+ document.querySelector("#lab-notices")?.close();
  const path=key(location.pathname),page=pages[path];
  if(!page)return location.reload();
  document.title=page.title;
@@ -12,6 +13,7 @@ function render(){
  if(theme.getAttribute('href')!==page.theme)theme.href=page.theme;
  document.querySelector('main').outerHTML=page.body;
  requestAnimationFrame(updateHeader);
+ labNotices();
  document.querySelector('#bar div').classList.remove('show');
  document.querySelectorAll('#bar div a').forEach(a=>a.classList.toggle('active',a.pathname===path));
  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -34,3 +36,47 @@ function updateHeader(){
 addEventListener('scroll',updateHeader,{passive:true});
 addEventListener('pageshow',updateHeader);
 updateHeader();
+
+// Show once per tab, including a first Home visit via internal navigation.
+function labNotices(){
+ if(key(location.pathname)!=='/home.html'||location.hash||document.querySelector('#lab-notices'))return;
+ const id='sk-notices-2027-summer-v1';
+ try{if(sessionStorage.getItem(id)||Number(localStorage.getItem(id))>Date.now())return}catch{}
+ const box=document.createElement('dialog');
+ box.id='lab-notices';
+ box.lang='ko';
+ box.setAttribute('aria-label','모집 및 인턴십 안내');
+ box.innerHTML=`<div class="notice-list">
+ <article><button aria-label="연구실 모집 안내 닫기">×</button><small>DGIST · SK LAB</small>
+ <h2>연구실 모집 안내</h2>
+ <p><strong>2028년 봄학기</strong> 대학원생 모집</p>
+ <p><strong>2027년 여름</strong> 학부 인턴 모집 · 4주</p>
+ <p><strong>학부연구생</strong> 상시 모집</p>
+ <a href="/open-positions.html">모집 요강 및 지원 방법 →</a></article>
+ <article><button aria-label="막스플랑크 인턴 안내 닫기">×</button><small>MAX PLANCK · GERMANY</small>
+ <h2>막스플랑크 글로벌 인턴십</h2>
+ <p>고분자 연구에 관심이 있다면 독일 마인츠의 <a href="https://www.mpip-mainz.mpg.de/en/home" target="_blank" rel="noopener">막스플랑크 고분자연구소(MPIP) ↗</a>를 살펴보세요.</p>
+ <p>참여 연구소는 해당 모집 공고에서 확인하세요.</p>
+ <a href="http://mpk.or.kr/sub/sub04_02.php" target="_blank" rel="noopener">MPK 인턴십 지원 안내 ↗</a></article></div>
+ <footer><button data-hide>오늘 하루 보지 않기</button><button>모두 닫기</button></footer>`;
+ document.body.append(box);
+ box.onclose=()=>box.remove();
+ box.onclick=e=>{
+  const btn=e.target.closest('button');
+  if(e.target===box||e.target.closest('a:not([target])'))return box.close();
+  if(!btn)return;
+  if(btn.closest('article')){
+   btn.closest('article').remove();
+   const next=box.querySelector('article button');
+   if(next){next.focus();return}
+  }
+  if(btn.hasAttribute('data-hide')){
+   const until=new Date();until.setHours(24,0,0,0);
+   try{localStorage.setItem(id,String(+until))}catch{}
+  }
+  box.close();
+ };
+ box.showModal();
+ try{sessionStorage.setItem(id,'1')}catch{}
+}
+labNotices();
