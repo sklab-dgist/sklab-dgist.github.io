@@ -49,8 +49,8 @@ function labNotices(){
  <p><strong>2027년 여름</strong> 학부 인턴 모집 · 4주</p>
  <p><strong>2028년 봄학기</strong> 대학원생 모집</p>
  <a href="/open-positions.html">모집 요강 및 지원 방법 →</a></article>
- <article><button aria-label="막스플랑크 인턴 안내 닫기">×</button><small>MAX PLANCK · GERMANY</small>
- <h2>막스플랑크 글로벌 인턴십</h2>
+ <article><button aria-label="막스플랑크 연구소 인턴 안내 닫기">×</button><small>MAX PLANCK INSTITUTE · GERMANY</small>
+ <h2>막스플랑크 연구소 글로벌 인턴십</h2>
  <p>고분자 연구에 관심이 있다면 독일 마인츠의 <a href="https://www.mpip-mainz.mpg.de/en/home" target="_blank" rel="noopener">막스플랑크 고분자연구소(MPIP) ↗</a>를 살펴보세요.</p>
  <p>참여 연구소는 해당 모집 공고에서 확인하세요.</p>
  <a href="http://mpk.or.kr/sub/sub04_02.php" target="_blank" rel="noopener">MPK 인턴십 지원 안내 ↗</a></article></div>
