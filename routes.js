@@ -13,7 +13,6 @@ function render(){
  if(theme.getAttribute('href')!==page.theme)theme.href=page.theme;
  document.querySelector('main').outerHTML=page.body;
  requestAnimationFrame(updateHeader);
- labNotices();
  document.querySelector('#bar div').classList.remove('show');
  document.querySelectorAll('#bar div a').forEach(a=>a.classList.toggle('active',a.pathname===path));
  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -37,11 +36,8 @@ addEventListener('scroll',updateHeader,{passive:true});
 addEventListener('pageshow',updateHeader);
 updateHeader();
 
-// Show once per tab, including a first Home visit via internal navigation.
 function labNotices(){
  if(key(location.pathname)!=='/home.html'||location.hash||document.querySelector('#lab-notices'))return;
- const id='sk-notices-2027-summer-v1';
- try{if(sessionStorage.getItem(id)||Number(localStorage.getItem(id))>Date.now())return}catch{}
  const box=document.createElement('dialog');
  box.id='lab-notices';
  box.lang='ko';
@@ -58,7 +54,7 @@ function labNotices(){
  <p>고분자 연구에 관심이 있다면 독일 마인츠의 <a href="https://www.mpip-mainz.mpg.de/en/home" target="_blank" rel="noopener">막스플랑크 고분자연구소(MPIP) ↗</a>를 살펴보세요.</p>
  <p>참여 연구소는 해당 모집 공고에서 확인하세요.</p>
  <a href="http://mpk.or.kr/sub/sub04_02.php" target="_blank" rel="noopener">MPK 인턴십 지원 안내 ↗</a></article></div>
- <footer><button data-hide>오늘 하루 보지 않기</button><button>모두 닫기</button></footer>`;
+ <footer><button>모두 닫기</button></footer>`;
  document.body.append(box);
  box.onclose=()=>box.remove();
  box.onclick=e=>{
@@ -70,13 +66,29 @@ function labNotices(){
    const next=box.querySelector('article button');
    if(next){next.focus();return}
   }
-  if(btn.hasAttribute('data-hide')){
-   const until=new Date();until.setHours(24,0,0,0);
-   try{localStorage.setItem(id,String(+until))}catch{}
-  }
   box.close();
  };
  box.showModal();
- try{sessionStorage.setItem(id,'1')}catch{}
 }
-labNotices();
+
+// Run on Home entry or reload, never from the internal page renderer.
+const arrival=performance.getEntriesByType('navigation')[0]?.type;
+const internalReferrer=document.referrer && new URL(document.referrer).origin===location.origin;
+if(arrival==='reload'||(!internalReferrer&&arrival!=='back_forward')) labNotices();
+
+// Distinguish returning from another site from internal history traversal.
+let internalExit=false;
+if(window.navigation){
+ window.navigation.addEventListener('navigate',e=>{
+  internalExit=new URL(e.destination.url).origin===location.origin;
+ });
+}else{
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href]');
+  if(link&&!link.target)internalExit=link.origin===location.origin;
+ });
+}
+addEventListener('pageshow',e=>{
+ if(e.persisted&&!internalExit) labNotices();
+ internalExit=false;
+});

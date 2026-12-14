@@ -52,7 +52,7 @@ html:has(#lab-notices[open]){overflow:hidden!important}
 #lab-notices article>a{margin-top:auto;border-radius:7px;text-align:center;padding:11px;background:var(--accent);color:white;text-decoration:none;font-weight:bold}
 #lab-notices button{color:#223e56;cursor:pointer;border:none;background:transparent;font:inherit;padding:10px}
 #lab-notices article button{position:absolute;right:5px;top:5px;font:25px/1 Arial;width:46px;height:46px}
-#lab-notices footer{display:flex;justify-content:space-between;padding:2px 12px;font-size:14px}
+#lab-notices footer{display:flex;justify-content:flex-end;padding:2px 12px;font-size:14px}
 #lab-notices button:hover{background:#dfedf4}
 #lab-notices article>a:hover{filter:brightness(1.15)}
 @media(max-width:740px){
