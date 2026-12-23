@@ -110,7 +110,7 @@ const menuLinks=document.querySelector('#lab-nav');
 const compactHeader=matchMedia('(max-width:1120px)');
 function setNavigation(open){
  menuToggle.setAttribute('aria-expanded',String(open));
- menuToggle.setAttribute('aria-label',location.pathname.startsWith('/ko/')?(open?'메뉴 닫기':'메뉴 열기'):(open?'Close menu':'Open menu'));
+ menuToggle.setAttribute('aria-label',open?'Close menu':'Open menu');
  menuLinks.classList.toggle('show',open);
 }
 menuToggle.addEventListener('click',()=>setNavigation(!menuLinks.classList.contains('show')));
